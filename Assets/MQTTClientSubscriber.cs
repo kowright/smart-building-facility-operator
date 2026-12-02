@@ -4,7 +4,10 @@
     using System;
     using System.Text;
     using TMPro;
+    using Unity.VisualScripting;
     using UnityEngine;
+    using UnityEngine.UI;
+    using UnityEngine.UIElements;
     using uPLibrary.Networking.M2Mqtt;
     using uPLibrary.Networking.M2Mqtt.Messages;
 
@@ -13,7 +16,11 @@
     {
 
         //[SerializeField] private EventHub eventHub;
+
+        [SerializeField] private BuildingAssetTelemetry assetTelemetry;
         [SerializeField] private TextMeshProUGUI connectionText;
+
+    
         private bool IsBrokerConnected => client != null && client.IsConnected;
 
         [Header("MQTT Topics")]
@@ -26,12 +33,19 @@
         private float _nextReconnectTime;
         private bool _pendingReconnect;
 
+        [SerializeField] private UnityEngine.UI.Slider testPipingSlider;
+        [SerializeField] private UnityEngine.UI.Slider testConveyorSlider;
+        [SerializeField] private UnityEngine.UI.Slider testRoomSlider;
+
+
         private void OnEnable()
         {
             //if (eventHub != null)
             //{
             //    eventHub.Setup(PublishServoCommand);
             //}
+
+
         }
 
         protected override void OnDisconnected()
@@ -133,6 +147,39 @@
             //{
             //    eventHub.HandleIncomingMqttMessage(receivedTopic, payload);
             //}
+            if (assetTelemetry != null)
+            {
+                assetTelemetry.RecordReading("piping_1", 30, "Gallons Per Minute", "gpm");
+            }
+        }
+
+        // DELETE BELOW
+        public void TestPipingTelemetry()
+        {
+            if (assetTelemetry != null)
+            {
+          
+                Debug.Log("testing telemetry" + testPipingSlider.value);
+                assetTelemetry.RecordReading("piping_1", testPipingSlider.value, "Gallons Per Minute", "gpm");
+            }
+        }
+
+        public void TestConveyorTelemetry()
+        {
+            if (assetTelemetry != null)
+            {
+                Debug.Log("testing telemetry " + testConveyorSlider.value);
+                assetTelemetry.RecordReading("conveyor_1", testConveyorSlider.value, "Speed", "m/s");
+            }
+        }
+
+        public void TestRoomTelemetry()
+        {
+            if (assetTelemetry != null)
+            {
+                Debug.Log("testing telemetry " + testRoomSlider.value);
+                assetTelemetry.RecordReading("room_1", testRoomSlider.value, "Temperature", "F");
+            }
         }
 
         public void PublishServoCommand(float targetAngle)

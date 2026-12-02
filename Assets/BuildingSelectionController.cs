@@ -10,7 +10,7 @@ public class BuildingSelectionController : MonoBehaviour
     public Action<string> OnSelectionChanged;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public List<SelectableBuildingAsset> buildingAssets;
-    private string SelectedAssetId;
+    public string SelectedAssetId;
 
 
     [Header("Raycast & Drag Guard")]
@@ -55,7 +55,7 @@ public class BuildingSelectionController : MonoBehaviour
         Mouse mouse = Mouse.current;
         if (mouse == null)
         {
-            Debug.Log("no mouse");
+
             return;
         }
 
@@ -63,14 +63,14 @@ public class BuildingSelectionController : MonoBehaviour
 
         if (mouse.leftButton.wasPressedThisFrame)
         {
-            Debug.Log("mouse was clicked");
+
             _pointerDownPos = currentPointerPos;
             _pointerStartedOverUI = IsPointerOverUI();
             _trackingClick = !_pointerStartedOverUI;
         }
         else if (mouse.leftButton.wasReleasedThisFrame)
         {
-            Debug.Log("mouse was released");
+    
             bool wasTracking = _trackingClick;
             _trackingClick = false;
 
@@ -90,28 +90,27 @@ public class BuildingSelectionController : MonoBehaviour
     }
     private void PerformSelectionRaycast(Vector2 screenPosition)
     {
-        Debug.Log("PerformSelectionRaycast");
+       
         if (targetCamera == null)
         {
-            Debug.Log("no target camera");
+        
             return;
         }
 
         Ray ray = targetCamera.ScreenPointToRay(screenPosition);
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, selectableLayerMask))
         {
-            Debug.Log("Raycast got something");
+            
             SelectableBuildingAsset asset = hit.collider.GetComponentInParent<SelectableBuildingAsset>();
             if (asset != null)
             {
-                Debug.Log("Clicked " + asset.AssetId);
+               
                 SelectAsset(asset.AssetId);
                 return;
             }
-            Debug.Log("wasn't a SelectableBuildingAsset");
+          
         }
-        Debug.Log("no raycast hit");
-
+    
         // Clicked empty space or a non-selectable mesh
         ClearSelection();
     }
