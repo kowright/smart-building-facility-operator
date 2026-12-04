@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
+// handles user input, drag-safe pointer raycasting, SelectedAssetId, and selection highlight indicators
 public class BuildingSelectionController : MonoBehaviour
 {
     public Action<string> OnSelectionChanged;

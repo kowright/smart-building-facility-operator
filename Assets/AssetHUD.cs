@@ -1,6 +1,6 @@
 using UnityEngine;
 using TMPro;
-
+using Assets;
 
 public class AssetHUD : MonoBehaviour
 {

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ab27a962feb6049af53f3c6b177377, type: 3}
+  m_Name: DefaultSelectableBuildingAssetInfo
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableBuildingAssetInfo
+  normalColor: {r: 0.2, g: 0.75, b: 0.45, a: 1}
+  warningColor: {r: 0.95, g: 0.72, b: 0.15, a: 1}
+  criticalColor: {r: 0.9, g: 0.22, b: 0.22, a: 1}
+  staleColor: {r: 0.5, g: 0.54, b: 0.6, a: 1}
+  noDataColor: {r: 0.32, g: 0.35, b: 0.4, a: 1}
+  criticalSprite: {fileID: 21300000, guid: 8a8b4c4f778a345b38a4c42504e8712b, type: 3}
+  warningSpite: {fileID: 21300000, guid: 32d064801c8094270b8193b72f03a315, type: 3}
+  staleSprite: {fileID: 21300000, guid: c0f05f3789f2c4e6fb23b34e19b09454, type: 3}

@@ -27,14 +27,6 @@ using Assets;
 //    public string source;
 //}
 
-[Serializable]
-public struct TelemetryReadingPayload
-{
-    public string assetId;
-    public float value;
-    public string metricName;
-    public string unit;
-}
 
 public class EventHub : MonoBehaviour
 {

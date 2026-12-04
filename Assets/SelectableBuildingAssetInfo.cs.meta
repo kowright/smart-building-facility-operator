@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 42ab27a962feb6049af53f3c6b177377
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - criticalSprite: {fileID: 21300000, guid: 8a8b4c4f778a345b38a4c42504e8712b, type: 3}
+  - warningSpite: {fileID: 21300000, guid: 32d064801c8094270b8193b72f03a315, type: 3}
+  - staleSprite: {fileID: 21300000, guid: c0f05f3789f2c4e6fb23b34e19b09454, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
