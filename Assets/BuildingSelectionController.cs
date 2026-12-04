@@ -24,6 +24,14 @@ public class BuildingSelectionController : MonoBehaviour
     private bool _trackingClick;
     private bool _pointerStartedOverUI;
 
+    [SerializeField] private float moveSmoothTime = 0.25f;
+    [SerializeField] private float minDistance = 2.0f;
+    [SerializeField] private float maxDistance = 25.0f;
+
+    private Vector3 _desiredCameraPosition;
+    private Vector3 _moveVelocity;
+    private bool _isFocusing;
+
     private void Awake()
     {
         if (targetCamera == null)
@@ -106,7 +114,7 @@ public class BuildingSelectionController : MonoBehaviour
             if (asset != null)
             {
                
-                SelectAsset(asset.AssetId);
+                SelectAsset(asset);
                 return;
             }
           
@@ -116,16 +124,17 @@ public class BuildingSelectionController : MonoBehaviour
         ClearSelection();
     }
 
-    public void SelectAsset(string assetId)
+    public void SelectAsset(SelectableBuildingAsset asset)
     {
-        if (string.IsNullOrEmpty(assetId))
+        if (string.IsNullOrEmpty(asset.AssetId))
         {
             ClearSelection();
             return;
         }
 
-        SelectedAssetId = assetId;
+        SelectedAssetId = asset.AssetId;
         RefreshSelectionVisuals();
+        FocusOnAsset(asset);
         OnSelectionChanged?.Invoke(SelectedAssetId);
     }
 
@@ -147,6 +156,49 @@ public class BuildingSelectionController : MonoBehaviour
                 Debug.Log("RefreshSelectionVisuals id " + SelectedAssetId);
                 asset.SetSelected(asset.AssetId == SelectedAssetId);
             }
+        }
+    }
+
+    public void FocusOnAsset(SelectableBuildingAsset asset)
+    {
+        if (asset == null || targetCamera == null) return;
+
+        Vector3 focusCenter = asset.GetFocusWorldPosition();
+        float distance = Mathf.Clamp(asset.GetRecommendedFocusDistance(), minDistance, maxDistance);
+
+        // Keep the camera's current viewing direction and pull back from the target center
+        Vector3 viewDirection = targetCamera.transform.forward.normalized;
+        if (viewDirection.sqrMagnitude < 0.001f)
+        {
+            viewDirection = (focusCenter - targetCamera.transform.position).normalized;
+        }
+
+        _desiredCameraPosition = focusCenter - viewDirection * distance;
+        _isFocusing = true;
+    }
+
+    public void CancelFocus()
+    {
+        _isFocusing = false;
+        _moveVelocity = Vector3.zero;
+    }
+
+    private void LateUpdate()
+    {
+        if (!_isFocusing || targetCamera == null) return;
+
+        targetCamera.transform.position = Vector3.SmoothDamp(
+            targetCamera.transform.position,
+            _desiredCameraPosition,
+            ref _moveVelocity,
+            moveSmoothTime
+        );
+
+        if (Vector3.Distance(targetCamera.transform.position, _desiredCameraPosition) < 0.02f)
+        {
+            targetCamera.transform.position = _desiredCameraPosition;
+            _isFocusing = false;
+            _moveVelocity = Vector3.zero;
         }
     }
 }

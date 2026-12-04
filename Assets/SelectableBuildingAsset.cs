@@ -22,16 +22,11 @@ public class SelectableBuildingAsset : MonoBehaviour
     [SerializeField] private GameObject statusBadgeRoot;
     [SerializeField] private TextMeshProUGUI statusBadgeLabel;
 
-    //[SerializeField] private Color normalColor = new Color(0.20f, 0.75f, 0.45f, 1f);
-    //[SerializeField] private Color warningColor = new Color(0.95f, 0.72f, 0.15f, 1f);
-    //[SerializeField] private Color criticalColor = new Color(0.90f, 0.22f, 0.22f, 1f);
-    //[SerializeField] private Color staleColor = new Color(0.50f, 0.54f, 0.60f, 1f);
-    //[SerializeField] private Color noDataColor = new Color(0.32f, 0.35f, 0.40f, 1f);
-    //[SerializeField] private Sprite criticalSprite;
-    //[SerializeField] private Sprite warningSpite;
-    //[SerializeField] private Sprite staleSprite;
     [SerializeField] private SelectableBuildingAssetInfo assetInfo;
 
+    [Header("Selection & Camera Focus")]
+    [SerializeField] private Transform focusPoint;
+    [SerializeField] private float focusDistanceMultiplier = 1.8f;
 
     private MaterialPropertyBlock _propBlock; // lets you override shader properties (like color, float, texture, or vector) on a specific Renderer or Graphics.RenderMesh call without instantiating a new Material or altering the shared material asset
     private int _colorPropertyId;
@@ -125,5 +120,41 @@ public class SelectableBuildingAsset : MonoBehaviour
         //{
         //    statusBadgeLabel.text = badgeText;
         //}
+    }
+
+    public Vector3 GetFocusWorldPosition()
+    {
+        if (focusPoint != null)
+        {
+            return focusPoint.position;
+        }
+
+        if (TryGetComponent<Collider>(out Collider col))
+        {
+            return col.bounds.center;
+        }
+
+        Renderer rend = GetComponentInChildren<Renderer>();
+        return rend != null ? rend.bounds.center : transform.position;
+    }
+
+    public float GetRecommendedFocusDistance()
+    {
+        float radius = 2.0f;
+
+        if (TryGetComponent<Collider>(out Collider col))
+        {
+            radius = Mathf.Max(col.bounds.extents.magnitude, 0.5f);
+        }
+        else
+        {
+            Renderer rend = GetComponentInChildren<Renderer>();
+            if (rend != null)
+            {
+                radius = Mathf.Max(rend.bounds.extents.magnitude, 0.5f);
+            }
+        }
+
+        return radius * focusDistanceMultiplier;
     }
 }
