@@ -15,7 +15,7 @@
     public class MQTTClientSubscriber : M2MqttUnityClient
     {
 
-        //[SerializeField] private EventHub eventHub;
+        [SerializeField] private EventHub eventHub;
 
         [SerializeField] private BuildingAssetTelemetry assetTelemetry;
         [SerializeField] private TextMeshProUGUI connectionText;
@@ -24,10 +24,10 @@
         private bool IsBrokerConnected => client != null && client.IsConnected;
 
         [Header("MQTT Topics")]
-        public static string environmentTopic = "building/room1/environment/kw";
-        public static string buttonInputTopic = "bridge/node01/input/button";
-        public static string servoCommandTopic = "bridge/node01/command/servo";
-        public static string servoStateTopic = "bridge/node01/state/servo";
+        public static string telemetryTopic = "building/telemetry";
+
+
+
 
         private float reconnectCooldownSeconds = 3.0f;
         private float _nextReconnectTime;
@@ -120,15 +120,11 @@
 
             string[] topicsToSubscribe = new string[]
             {
-                environmentTopic,
-                buttonInputTopic,
-                servoStateTopic
+                telemetryTopic
             };
 
             byte[] qosLevels = new byte[]
             {
-                MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE,
-                MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE,
                 MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE
             };
 
@@ -143,17 +139,16 @@
             string payload = Encoding.UTF8.GetString(message);
             Debug.Log($"[MQTT RX] {receivedTopic}: {payload}");
 
-            //if (eventHub != null)
-            //{
-            //    eventHub.HandleIncomingMqttMessage(receivedTopic, payload);
-            //}
-            if (assetTelemetry != null)
-            {
-                assetTelemetry.RecordReading("piping_1", 30, "Gallons Per Minute", "gpm");
-            }
+            if (eventHub == null || string.IsNullOrWhiteSpace(payload)) return;
+            Debug.Log("DecodeMessage 1 " + payload);
+            TelemetryReadingPayload reading = JsonUtility.FromJson<TelemetryReadingPayload>(payload);
+            Debug.Log("DecodeMessage 1.5 " + reading);
+            if (string.IsNullOrEmpty(reading.assetId)) return;
+            Debug.Log("DecodeMessage 2");
+            eventHub.EnqueueTelemetryReading(reading);
         }
 
-        // DELETE BELOW
+        // DEBUG CODE BELOW
         public void TestPipingTelemetry()
         {
             if (assetTelemetry != null)
@@ -182,25 +177,25 @@
             }
         }
 
-        public void PublishServoCommand(float targetAngle)
-        {
-            int clampedAngle = Mathf.Clamp(Mathf.RoundToInt(targetAngle), 0, 180);
+        //public void PublishServoCommand(float targetAngle)
+        //{
+        //    int clampedAngle = Mathf.Clamp(Mathf.RoundToInt(targetAngle), 0, 180);
 
-            if (client == null || !client.IsConnected)
-            {
-                Debug.LogWarning($"Cannot publish servo command. clientNull={client == null}, isConnected={client?.IsConnected}");
-                return;
-            }
+        //    if (client == null || !client.IsConnected)
+        //    {
+        //        Debug.LogWarning($"Cannot publish servo command. clientNull={client == null}, isConnected={client?.IsConnected}");
+        //        return;
+        //    }
 
-            string topic = !string.IsNullOrWhiteSpace(servoCommandTopic)
-                ? servoCommandTopic
-                : "bridge/node01/command/servo";
+        //    string topic = !string.IsNullOrWhiteSpace(servoCommandTopic)
+        //        ? servoCommandTopic
+        //        : "bridge/node01/command/servo";
 
-            string payload = $"{{\"target_angle\":{clampedAngle}}}";
-            byte[] body = Encoding.UTF8.GetBytes(payload);
+        //    string payload = $"{{\"target_angle\":{clampedAngle}}}";
+        //    byte[] body = Encoding.UTF8.GetBytes(payload);
 
-            client.Publish(topic, body, MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE, false);
-            Debug.Log($"[MQTT TX] {topic} -> {payload}");
-        }
+        //    client.Publish(topic, body, MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE, false);
+        //    Debug.Log($"[MQTT TX] {topic} -> {payload}");
+        //}
     }
 }

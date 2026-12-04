@@ -48,15 +48,13 @@ public class AssetTelemetryState
 
             if (ReverseThreshold)
             {
-                Debug.Log(Value + "<=" + CriticalThreshold + "=> CRITICAL"); 
-                Debug.Log(Value + "<=" + WarningThreshold + "=> WARNIGN");
+
                 // Higher numbers are normal; lower numbers trigger warning/critical
                 if (Value <= CriticalThreshold) return AlertLevel.Critical;
                 if (Value <= WarningThreshold) return AlertLevel.Warning;
             }
             else
             {
-                Debug.Log("no reverse");
                 // Lower numbers are normal; higher numbers trigger warning/critical
                 if (Value >= CriticalThreshold) return AlertLevel.Critical;
                 if (Value >= WarningThreshold) return AlertLevel.Warning;
@@ -74,6 +72,24 @@ public class BuildingAssetTelemetry : MonoBehaviour
     private readonly Dictionary<string, AssetTelemetryState> _statesById = new Dictionary<string, AssetTelemetryState>();
 
     public event Action<string> OnAssetTelemetryUpdated;
+
+    [SerializeField] private EventHub eventHub;
+
+    private void OnEnable()
+    {
+        if (eventHub != null)
+        {
+            eventHub.OnTelemetryReceived += HandleTelemetryReceived;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (eventHub != null)
+        {
+            eventHub.OnTelemetryReceived -= HandleTelemetryReceived;
+        }
+    }
 
     private void Awake()
     {
@@ -95,6 +111,16 @@ public class BuildingAssetTelemetry : MonoBehaviour
                 ReverseThreshold = cfg.reverseThreshold,
             };
         }
+    }
+
+    private void HandleTelemetryReceived(TelemetryReadingPayload reading)
+    {
+        RecordReading(
+            reading.assetId,
+            reading.value,
+            reading.metricName,
+            reading.unit
+        );
     }
 
     public void RecordReading(string assetId, float value, string metricName = null, string unit = null)
