@@ -11,7 +11,7 @@ public class BuildingSelectionController : MonoBehaviour
     public Action<string> OnSelectionChanged;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public List<SelectableBuildingAsset> buildingAssets;
-    public string SelectedAssetId;
+    [HideInInspector] public string SelectedAssetId;
 
 
     [Header("Raycast & Drag Guard")]
@@ -28,15 +28,28 @@ public class BuildingSelectionController : MonoBehaviour
     [SerializeField] private float minDistance = 2.0f;
     [SerializeField] private float maxDistance = 25.0f;
 
-    private Vector3 _desiredCameraPosition;
+
     private Vector3 _moveVelocity;
     private bool _isFocusing;
+    private Vector3 _desiredPosition;
+    private Quaternion _desiredRotation;
+    private Vector3 _initialPosition;
+    private Quaternion _initialRotation;
+    [SerializeField] private float rotateSpeed = 8.0f;
+
+    [SerializeField] private Transform overviewAnchor;
 
     private void Awake()
     {
         if (targetCamera == null)
         {
             targetCamera = Camera.main;
+        }
+
+        if (targetCamera != null)
+        {
+            _initialPosition = targetCamera.transform.position;
+            _initialRotation = targetCamera.transform.rotation;
         }
 
         RefreshSelectionVisuals();
@@ -57,7 +70,11 @@ public class BuildingSelectionController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (clearSelectionOnEscape && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
+            Debug.Log("Update ClearSelection and ReturnToOverview");
             ClearSelection();
+          
+            ReturnToOverview();
+            
             return;
         }
 
@@ -167,13 +184,35 @@ public class BuildingSelectionController : MonoBehaviour
         float distance = Mathf.Clamp(asset.GetRecommendedFocusDistance(), minDistance, maxDistance);
 
         // Keep the camera's current viewing direction and pull back from the target center
+        // CHECK AGAIN ----------------------------------------------
         Vector3 viewDirection = targetCamera.transform.forward.normalized;
         if (viewDirection.sqrMagnitude < 0.001f)
         {
             viewDirection = (focusCenter - targetCamera.transform.position).normalized;
         }
 
-        _desiredCameraPosition = focusCenter - viewDirection * distance;
+        _desiredPosition = focusCenter - viewDirection * distance;
+        _desiredRotation = targetCamera.transform.rotation;
+        _isFocusing = true;
+ 
+    }
+
+    public void ReturnToOverview()
+    {
+        if (targetCamera == null) return;
+
+        if (overviewAnchor != null)
+        {
+            Debug.Log("ReturnToOverview set desiredPosition");
+            _desiredPosition = overviewAnchor.position;
+            _desiredRotation = overviewAnchor.rotation;
+        }
+        else
+        {
+            _desiredPosition = _initialPosition;
+            _desiredRotation = _initialRotation;
+        }
+
         _isFocusing = true;
     }
 
@@ -187,16 +226,29 @@ public class BuildingSelectionController : MonoBehaviour
     {
         if (!_isFocusing || targetCamera == null) return;
 
+        // Moves the camera toward _desiredPosition over roughly moveSmoothTime seconds, using _moveVelocity to ease in and slow down smoothly without overshooting
         targetCamera.transform.position = Vector3.SmoothDamp(
             targetCamera.transform.position,
-            _desiredCameraPosition,
+            _desiredPosition,
             ref _moveVelocity,
             moveSmoothTime
         );
 
-        if (Vector3.Distance(targetCamera.transform.position, _desiredCameraPosition) < 0.02f)
+        // Spherical-interpolates the camera's rotation toward _desiredRotation. Using 1f - Mathf.Exp(-rotateSpeed * Time.deltaTime) keeps the turning feel consistent across different frame rates instead of turning faster on high-FPS monitors
+        targetCamera.transform.rotation = Quaternion.Slerp(
+            targetCamera.transform.rotation,
+            _desiredRotation,
+            1f - Mathf.Exp(-rotateSpeed * Time.deltaTime) // formula that gives a smooth turn speed that feels the same at any frame rate and never accidentally overshoots if a frame lags
+        );
+
+        bool positionSettled = Vector3.Distance(targetCamera.transform.position, _desiredPosition) < 0.02f;
+        bool rotationSettled = Quaternion.Angle(targetCamera.transform.rotation, _desiredRotation) < 0.25f;
+
+        // once close enough to the desiredPosition, just snap to it 
+        if (positionSettled && rotationSettled)
         {
-            targetCamera.transform.position = _desiredCameraPosition;
+            targetCamera.transform.position = _desiredPosition;
+            targetCamera.transform.rotation = _desiredRotation;
             _isFocusing = false;
             _moveVelocity = Vector3.zero;
         }
