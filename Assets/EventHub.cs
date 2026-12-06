@@ -57,12 +57,10 @@ public class EventHub : MonoBehaviour
 
     public void EnqueueTelemetryReading(TelemetryReadingPayload payload)
     {
-        Debug.Log("EventHub EnqueueTelemetryReading");
         if (string.IsNullOrEmpty(payload.assetId)) return;
 
         lock (_lock)
         {
-            Debug.Log("EventHub Add to Telemetry Queue");
             _telemetryQueue.Enqueue(payload);
         }
     }

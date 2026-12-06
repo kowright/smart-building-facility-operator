@@ -1,30 +1,36 @@
 using UnityEngine;
 using TMPro;
 using Assets;
+using UnityEngine.UI;
 
 public class AssetHUD : MonoBehaviour
 {
     [SerializeField] private BuildingSelectionController selectionController;
     [SerializeField] private BuildingAssetTelemetry telemetryStore;
+    [SerializeField] private TelemetryChart telemetryChart;
 
     [Header("HUD Readouts")]
     [SerializeField] private GameObject inspectorContentRoot;
     [SerializeField] private TextMeshProUGUI titleText;
-    [SerializeField] private TextMeshProUGUI metricText;
+    [SerializeField] private TextMeshProUGUI valueText;
+    [SerializeField] private TextMeshProUGUI infoText;
     [SerializeField] private TextMeshProUGUI statusText;
     [SerializeField] private TextMeshProUGUI freshnessText;
+    [SerializeField] private SelectableBuildingAssetInfo assetInfo;
+
+    [SerializeField] private Image leftImage;
+    [SerializeField] private Image rightImage;
 
     private void OnEnable()
     {
+        Debug.Log("Enable AssetHUD");
         if (selectionController != null)
         {
-            Debug.Log("subscribed to OnSelectionChanged in HUD");
-
+            Debug.Log("AssetHID subscrubed");
             selectionController.OnSelectionChanged += HandleSelectionChanged;
         }
         if (telemetryStore != null)
         {
-            Debug.Log("subscribed to OnAssetTelemetryUpdated in HUD");
             telemetryStore.OnAssetTelemetryUpdated += HandleAssetTelemetryUpdated;
         }
         RefreshHUD();
@@ -48,17 +54,24 @@ public class AssetHUD : MonoBehaviour
         RefreshHUD();
     }
 
-    private void HandleSelectionChanged(string _)
+    private void HandleSelectionChanged(string id)
     {
-        Debug.Log("HUD HandleSelectionChanged");
+        if (telemetryChart != null)
+        {
+            Debug.Log("BindAsset");
+            telemetryChart.BindAsset(id);
+        }
         RefreshHUD();
     }
 
     private void HandleAssetTelemetryUpdated(string updatedAssetId)
     {
-        Debug.Log("HUD HandleAssetTelemetryUpdated");
         if (selectionController != null && selectionController.SelectedAssetId == updatedAssetId)
         {
+            if (telemetryChart != null)
+            {
+                telemetryChart.OnTelemetryUpdatedForBoundAsset(updatedAssetId);
+            }
             RefreshHUD();
         }
     }
@@ -73,7 +86,8 @@ public class AssetHUD : MonoBehaviour
      
             if (inspectorContentRoot != null) inspectorContentRoot.SetActive(false);
             if (titleText != null) titleText.text = "Select a room or equipment asset";
-            if (metricText != null) metricText.text = "";
+            if (valueText != null) valueText.text = "";
+            if (infoText != null) infoText.text = ""; 
             if (statusText != null) statusText.text = "";
             if (freshnessText != null) freshnessText.text = "";
             return;
@@ -87,7 +101,10 @@ public class AssetHUD : MonoBehaviour
             : Mathf.Max(0f, Time.unscaledTime - state.LastSeenUnscaledTime);
 
         if (titleText != null) titleText.text = $"{state.DisplayName} ({state.AssetId})";
-        if (metricText != null) metricText.text = $"{state.MetricName}: {state.Value:0.0} {state.Unit}";
+        if (valueText != null) valueText.text = $"{state.Value:0.0} {state.Unit}";
+        if (infoText != null) infoText.text = $"Unit: {state.MetricName}\nWarning Threshold: {state.WarningThreshold} {state.Unit}\nCritical Threshold: {state.CriticalThreshold} {state.Unit}";
+        bool hasData = state.LastSeenUnscaledTime >= 0f;
+        ApplyStatusVisuals(state.Severity, state.IsStale, hasData);
         if (statusText != null) statusText.text = $"Status: {state.Severity}";
         if (freshnessText != null)
         {
@@ -104,5 +121,62 @@ public class AssetHUD : MonoBehaviour
                 freshnessText.text = $"Feed: Live ({ageSeconds:0.0}s ago)";
             }
         }
+    }
+
+    public void ApplyStatusVisuals(AlertLevel severity, bool isStale, bool hasData)
+    {
+        bool shouldOverrideColor = false;
+        Color overrideColor = Color.white;
+        bool showBadge = false;
+
+        if (hasData && isStale)
+        {
+            shouldOverrideColor = true;
+            overrideColor = assetInfo.staleColor;
+            //badgeText = "STALE";
+            showBadge = true;
+            leftImage.sprite = rightImage.sprite = assetInfo.staleSprite;
+
+        }
+        else if (hasData && severity == AlertLevel.Critical)
+        {
+            shouldOverrideColor = true;
+            overrideColor = assetInfo.criticalColor;
+            //badgeText = "CRIT";
+            showBadge = true;
+            leftImage.sprite = rightImage.sprite = assetInfo.criticalSprite;
+
+        }
+        else if (hasData && severity == AlertLevel.Warning)
+        {
+            shouldOverrideColor = true;
+            overrideColor = assetInfo.warningColor;
+            //badgeText = "WARN";
+            showBadge = true;
+            leftImage.sprite = rightImage.sprite = assetInfo.warningSpite;
+        }
+
+        //foreach (Renderer renderer in targetRenderers)
+        //{
+            if (shouldOverrideColor)
+            {
+
+             
+          
+                leftImage.color = rightImage.color = overrideColor;
+            }
+
+        //}
+
+        if (leftImage != null)
+        {
+            leftImage.gameObject.SetActive(showBadge);
+            rightImage.gameObject.SetActive(showBadge);
+        }
+
+        //if (statusBadgeLabel != null)
+        //{
+        //    statusBadgeLabel.text = badgeText;
+        //}
     }
 }

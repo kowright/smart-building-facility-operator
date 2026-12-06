@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 71ecf4c7c9e0ceb4b886ff489ef8d84a
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Examples/uGUIDashboard/ChartDashboard.prefab
+  uploadId: 1015172

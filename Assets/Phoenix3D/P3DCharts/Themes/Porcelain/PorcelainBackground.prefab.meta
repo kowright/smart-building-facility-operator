@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 3d84e529afef99746a75aa61d4bcbd60
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Themes/Porcelain/PorcelainBackground.prefab
+  uploadId: 1015172

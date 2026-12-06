@@ -1,0 +1,5 @@
+{
+  "name": "Phoenix3D.Charts.UGUI",
+  "rootNamespace": "Phoenix3D.Charts",
+  "references": ["Phoenix3D.Charts.Core", "Unity.ugui"]
+}

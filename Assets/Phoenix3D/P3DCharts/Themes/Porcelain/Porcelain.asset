@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1956861804252759345
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67993968428fcb947b5be37558d04b30, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: 
+  Colors:
+  - {r: 0.14117648, g: 0.32156864, b: 0.5568628, a: 1}
+  - {r: 0.7764706, g: 0.45882353, b: 0.3019608, a: 1}
+  - {r: 0.5411765, g: 0.62352943, b: 0.5294118, a: 1}
+  - {r: 0.92941177, g: 0.9019608, b: 0.8627451, a: 1}
+  Positive: {r: 0.12, g: 0.68, b: 0.48, a: 1}
+  Negative: {r: 0.85, g: 0.22, b: 0.28, a: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f644c25a91659545aabb4e934b2d76f, type: 3}
+  m_Name: Porcelain
+  m_EditorClassIdentifier: 
+  Id: porcelain
+  DisplayName: Porcelain
+  DisplayTitle: "02 \u2014 Porcelain"
+  Order: 0
+  DashboardBackground: {fileID: 21300000, guid: 8977360aeac2f0348be12b778d009c50, type: 3}
+  DashboardBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
+  DashboardTextColor: {r: 0, g: 0, b: 0, a: 0}
+  HeadingFont: {fileID: 12800000, guid: 9c175d1b44aeb554f89d51e3d05c6239, type: 3}
+  BodyFont: {fileID: 12800000, guid: ae8c5e30319c8254d8c1a0aa2f3e2688, type: 3}
+  MutedColor: {r: 0.49803922, g: 0.5019608, b: 0.49019608, a: 1}
+  PaletteNames:
+  - Ink Blue
+  - Terracotta
+  - Sage
+  - Pale Sand
+  Palette: {fileID: -1956861804252759345}
+  Background:
+    Color: {r: 0, g: 0, b: 0, a: 0}
+    Sprite: {fileID: 0}
+    Texture: {fileID: 2800000, guid: 2f565579efeb4a348a01c9e08217fe88, type: 3}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    Sizing: 0
+    Sliced: 1
+    SliceScale: 1
+    Slice: {x: 72, y: 80, z: 72, w: 80}
+    Padding: {x: 60, y: 32, z: 36, w: 30}
+  TextColor: {r: 0.09803922, g: 0.20784314, b: 0.3137255, a: 1}
+  GridColor: {r: 0.09803922, g: 0.20784314, b: 0.3137255, a: 0.16}
+  PlotColor: {r: 0, g: 0, b: 0, a: 0}
+  LineWidth: 2
+  MarkerRadius: 4
+  ShowMarkers: 1
+  Font: {fileID: 11400000, guid: fb9d704fd44810340a8ecae6777cca92, type: 2}
+  FontSize: 16
+  TitleFontSize: 36
+  TitleFontStyle: 0
+  SubtitleFontSize: 11
+  SubtitleFont: {fileID: 11400000, guid: b396a2d80f215cf4a970de90d71d11fa, type: 2}
+  OverridePieLabelColor: 1
+  PieLabelColor: {r: 0, g: 0, b: 0, a: 1}
+  NativeStyleSheet: {fileID: 7433441132597879392, guid: 1f55d9d41b63d3e4ebe8b702965c11ef, type: 3}
+  HeaderPadding: {x: 0, y: 0, z: 0, w: 0}

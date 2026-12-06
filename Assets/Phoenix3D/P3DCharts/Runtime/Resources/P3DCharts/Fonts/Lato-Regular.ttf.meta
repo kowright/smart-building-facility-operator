@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: ae8c5e30319c8254d8c1a0aa2f3e2688
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Lato
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Resources/P3DCharts/Fonts/Lato-Regular.ttf
+  uploadId: 1015172

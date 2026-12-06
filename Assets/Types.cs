@@ -71,6 +71,15 @@ namespace Assets
         }
     }
 
+    [Serializable]
+    public struct TelemetryHistorySample
+    {
+        public float value;
+        public float timestamp;
+        public AlertLevel severity;
+        public bool isStale;
+    }
+
     #endregion
 
     public enum AssetCategory

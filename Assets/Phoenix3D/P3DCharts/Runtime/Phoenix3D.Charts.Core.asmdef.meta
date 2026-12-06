@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 48e9e782cf2a93d45bdbc91990d6092c
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Phoenix3D.Charts.Core.asmdef
+  uploadId: 1015172

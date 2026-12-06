@@ -129,7 +129,6 @@
             };
 
             client.Subscribe(topicsToSubscribe, qosLevels);
-            Debug.Log($"Subscribed to: {string.Join(", ", topicsToSubscribe)}");
         }
 
         protected override void DecodeMessage(string receivedTopic, byte[] message)
@@ -137,14 +136,11 @@
             base.DecodeMessage(receivedTopic, message);
 
             string payload = Encoding.UTF8.GetString(message);
-            Debug.Log($"[MQTT RX] {receivedTopic}: {payload}");
+            //Debug.Log($"[MQTT RX] {receivedTopic}: {payload}");
 
             if (eventHub == null || string.IsNullOrWhiteSpace(payload)) return;
-            Debug.Log("DecodeMessage 1 " + payload);
             TelemetryReadingPayload reading = JsonUtility.FromJson<TelemetryReadingPayload>(payload);
-            Debug.Log("DecodeMessage 1.5 " + reading);
             if (string.IsNullOrEmpty(reading.assetId)) return;
-            Debug.Log("DecodeMessage 2");
             eventHub.EnqueueTelemetryReading(reading);
         }
 

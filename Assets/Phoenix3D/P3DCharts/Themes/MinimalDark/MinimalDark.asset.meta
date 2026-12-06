@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4e2095596407f654b825f882c561c714
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Themes/MinimalDark/MinimalDark.asset
+  uploadId: 1015172

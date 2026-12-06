@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c3a74d949b244894db3b83aaaf7f861c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Resources/P3DCharts/OffscreenPanel.asset
+  uploadId: 1015172

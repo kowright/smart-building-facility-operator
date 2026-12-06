@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6ef118b8b02b94f488069f6d0c8cbb71
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Prefabs/P3DUGUIChart.prefab
+  uploadId: 1015172

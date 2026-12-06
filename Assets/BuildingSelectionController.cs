@@ -152,6 +152,7 @@ public class BuildingSelectionController : MonoBehaviour
         SelectedAssetId = asset.AssetId;
         RefreshSelectionVisuals();
         FocusOnAsset(asset);
+        Debug.Log("OnSelectionChanged");
         OnSelectionChanged?.Invoke(SelectedAssetId);
     }
 
@@ -170,7 +171,6 @@ public class BuildingSelectionController : MonoBehaviour
         {
             if (asset != null)
             {
-                Debug.Log("RefreshSelectionVisuals id " + SelectedAssetId);
                 asset.SetSelected(asset.AssetId == SelectedAssetId);
             }
         }

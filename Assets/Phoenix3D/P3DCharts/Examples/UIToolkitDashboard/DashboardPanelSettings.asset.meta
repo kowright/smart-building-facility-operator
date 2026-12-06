@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fa0b6d6a8067eac45b174796137b6df6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Examples/UIToolkitDashboard/DashboardPanelSettings.asset
+  uploadId: 1015172

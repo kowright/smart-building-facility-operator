@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fb9d704fd44810340a8ecae6777cca92
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Themes/Fonts/LibreCaslonText.asset
+  uploadId: 1015172

@@ -62,14 +62,14 @@ public class SelectableBuildingAsset : MonoBehaviour
     {
         bool shouldOverrideColor = false;
         Color overrideColor = Color.white;
-        string badgeText = "";
+        //string badgeText = "";
         bool showBadge = false;
 
         if (hasData && isStale)
         {
             shouldOverrideColor = true;
             overrideColor = assetInfo.staleColor;
-            badgeText = "STALE";
+            //badgeText = "STALE";
             showBadge = true;
             statusBadgeRoot.GetComponent<Image>().sprite = assetInfo.staleSprite;
 
@@ -78,7 +78,7 @@ public class SelectableBuildingAsset : MonoBehaviour
         {
             shouldOverrideColor = true;
             overrideColor = assetInfo.criticalColor;
-            badgeText = "CRIT";
+            //badgeText = "CRIT";
             showBadge = true;
             statusBadgeRoot.GetComponent<Image>().sprite = assetInfo.criticalSprite;
 
@@ -87,7 +87,7 @@ public class SelectableBuildingAsset : MonoBehaviour
         {
             shouldOverrideColor = true;
             overrideColor = assetInfo.warningColor;
-            badgeText = "WARN";
+            //badgeText = "WARN";
             showBadge = true;
             statusBadgeRoot.GetComponent<Image>().sprite = assetInfo.warningSpite;
         }

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 08711d7d6e9a905419667ff0654824ad
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Documentation/UGUI-Guide.md
+  uploadId: 1015172

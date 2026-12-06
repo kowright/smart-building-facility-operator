@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b420b0e50c3c1fe41986def80b9ec9c9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Resources/P3DCharts/ThemeCatalogs/FreeThemes.asset
+  uploadId: 1015172

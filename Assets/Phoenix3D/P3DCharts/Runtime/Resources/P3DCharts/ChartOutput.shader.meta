@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 70d7a9d1ed326a649b79bc4c29aa64fa
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Resources/P3DCharts/ChartOutput.shader
+  uploadId: 1015172

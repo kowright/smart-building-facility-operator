@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b396a2d80f215cf4a970de90d71d11fa
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Resources/P3DCharts/DefaultFont.asset
+  uploadId: 1015172

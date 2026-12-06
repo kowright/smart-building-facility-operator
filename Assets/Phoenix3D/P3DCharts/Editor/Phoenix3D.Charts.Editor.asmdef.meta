@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: fb87549630b93ca4284033136eae5e64
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Editor/Phoenix3D.Charts.Editor.asmdef
+  uploadId: 1015172

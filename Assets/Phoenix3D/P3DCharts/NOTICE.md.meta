@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ea37030453f4748429d26ac8c3f9e994
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/NOTICE.md
+  uploadId: 1015172

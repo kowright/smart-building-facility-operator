@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f24b6e3f32f137b48ae57a75bd800848
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Themes/Porcelain/PorcelainChart.prefab
+  uploadId: 1015172

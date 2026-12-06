@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: df48f108ecfab4645a72af85f2c046a9
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 13804, guid: 0000000000000000e000000000000000, type: 0}
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Examples/UIToolkitDashboard/UIToolkitDashboard.uxml
+  uploadId: 1015172

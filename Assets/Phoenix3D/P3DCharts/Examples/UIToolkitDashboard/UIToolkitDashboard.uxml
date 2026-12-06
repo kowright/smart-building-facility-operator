@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:charts="Phoenix3D.Charts">
+    <Style src="project://database/Assets/Phoenix3D/P3DCharts/Examples/UIToolkitDashboard/UIToolkitDashboard.uss?fileID=7433441132597879392&amp;guid=e2b220e0567deb04bb99f78d6d8f0d57&amp;type=3#UIToolkitDashboard" />
+    <ui:VisualElement name="dashboard" class="dashboard">
+        <ui:VisualElement name="board" class="board">
+            <ui:Label name="themeTitle" text="02 — Porcelain" class="dashboard-title" />
+            <ui:Label text="QUIET SYSTEMS FOR BRIGHTER WORLDS" class="tagline muted" />
+            <ui:DropdownField name="themePicker" class="theme-picker" />
+            <ui:DropdownField name="stylePicker" class="theme-picker style-picker" tooltip="Chart render style" />
+            <charts:ChartElement name="production" title="Production" subtitle="MONTHLY OUTPUT" kind="line" owns-background="true" legend-placement="Header" use-category-labels="true" y-tick-step="100" class="card" />
+            <charts:ChartElement name="resources" title="Resources" subtitle="CURRENT STOCKPILE" kind="bar" owns-background="true" legend-placement="Header" y-tick-step="100" class="card" />
+            <charts:ChartElement name="population" title="Population" subtitle="DISTRIBUTION BY ROLE" kind="pie" owns-background="true" panel-layout="HeaderBeside" legend-placement="Left" class="card" />
+            <ui:VisualElement class="footer">
+                <ui:VisualElement class="panel-sample">
+                    <ui:VisualElement name="panelPreview" class="panel-art" />
+                    <ui:Label text="PANEL BACKGROUND" class="sample-caption muted" />
+                    <ui:Label text="Nine-slice sprite (example)" class="sample-note muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="swatch">
+                    <ui:VisualElement name="color0" class="swatch-color" />
+                    <ui:Label name="name0" class="swatch-name" />
+                    <ui:Label name="hex0" class="swatch-hex muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="swatch">
+                    <ui:VisualElement name="color1" class="swatch-color" />
+                    <ui:Label name="name1" class="swatch-name" />
+                    <ui:Label name="hex1" class="swatch-hex muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="swatch">
+                    <ui:VisualElement name="color2" class="swatch-color" />
+                    <ui:Label name="name2" class="swatch-name" />
+                    <ui:Label name="hex2" class="swatch-hex muted" />
+                </ui:VisualElement>
+                <ui:VisualElement class="swatch">
+                    <ui:VisualElement name="color3" class="swatch-color" />
+                    <ui:Label name="name3" class="swatch-name" />
+                    <ui:Label name="hex3" class="swatch-hex muted" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="plusMessage" class="plus-message">
+                <ui:VisualElement class="plus-dialog">
+                    <ui:Label text="Available in Plus" class="plus-dialog-title" />
+                    <ui:Label text="Depth and Extruded styles are only available in the Plus plan." class="plus-dialog-text" />
+                    <ui:VisualElement class="plus-dialog-actions">
+                        <ui:Button name="viewPlus" text="View Plus plan" />
+                        <ui:Button name="closePlusMessage" text="Close" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f95d208c42639a94889681b221b9bbf2
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/Resources/P3DCharts/Fonts/OFL.txt
+  uploadId: 1015172

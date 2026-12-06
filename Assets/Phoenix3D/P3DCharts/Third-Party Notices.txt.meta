@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: fd207f5bf07d49643837e9b5efa61cef
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Third-Party Notices.txt
+  uploadId: 1015172

@@ -1,0 +1,6 @@
+{
+  "name": "Phoenix3D.Charts.Editor",
+  "rootNamespace": "Phoenix3D.Charts.Editor",
+  "references": ["Phoenix3D.Charts.Core", "Phoenix3D.Charts.UGUI", "Unity.ugui"],
+  "includePlatforms": ["Editor"]
+}

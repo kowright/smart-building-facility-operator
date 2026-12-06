@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 053014954dab6744ea0be3cb9f6c4ab2
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/UGUI/Phoenix3D.Charts.UGUI.asmdef
+  uploadId: 1015172

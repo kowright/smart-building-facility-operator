@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: ec68392622b77794d841f8f5bb8fdb54
+AssetOrigin:
+  serializedVersion: 1
+  productId: 278530
+  packageName: 'P3D: Free Chart'
+  packageVersion: 1.0
+  assetPath: Assets/Phoenix3D/P3DCharts/Runtime/UGUI/ChartPanelHost.cs
+  uploadId: 1015172

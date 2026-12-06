@@ -1,18 +1,21 @@
-using UnityEngine;
-
+using Assets;
+using Phoenix3D.Charts;
 using System;
 using System.Collections.Generic;
-using Assets;
+using UnityEditor.VersionControl;
+using UnityEngine;
 
 public class BuildingAssetTelemetry : MonoBehaviour
 {
     [SerializeField] private List<AssetThresholdConfig> assetConfigs = new List<AssetThresholdConfig>();
 
     private readonly Dictionary<string, AssetTelemetryState> _statesById = new Dictionary<string, AssetTelemetryState>();
+    private Dictionary<string, TelemetryRingBuffer> _telemetryBufferByAssetId = new();
 
     public event Action<string> OnAssetTelemetryUpdated;
 
     [SerializeField] private EventHub eventHub;
+    private int historyCapacity = 128;
 
     private void OnEnable()
     {
@@ -20,6 +23,8 @@ public class BuildingAssetTelemetry : MonoBehaviour
         {
             eventHub.OnTelemetryReceived += HandleTelemetryReceived;
         }
+
+     
     }
 
     private void OnDisable()
@@ -64,7 +69,6 @@ public class BuildingAssetTelemetry : MonoBehaviour
 
     public void RecordReading(string assetId, float value, string metricName = null, string unit = null)
     {
-        Debug.Log("RecordReading");
         if (string.IsNullOrEmpty(assetId)) return;
 
         if (!_statesById.TryGetValue(assetId, out AssetTelemetryState state))
@@ -88,7 +92,21 @@ public class BuildingAssetTelemetry : MonoBehaviour
 
         state.Value = value;
         state.LastSeenUnscaledTime = Time.unscaledTime;
-        Debug.Log("Telemetry updated for " + assetId);
+
+        if (!_telemetryBufferByAssetId.TryGetValue(assetId, out TelemetryRingBuffer buffer))
+        {
+            buffer = new TelemetryRingBuffer(historyCapacity);
+            _telemetryBufferByAssetId[assetId] = buffer;
+        }
+
+        buffer.Push(new TelemetryHistorySample
+        {
+            value = state.Value,
+            timestamp = state.LastSeenUnscaledTime,
+            severity = state.Severity,
+            isStale = state.IsStale,
+        });
+
         OnAssetTelemetryUpdated?.Invoke(assetId);
     }
 
@@ -100,5 +118,19 @@ public class BuildingAssetTelemetry : MonoBehaviour
             return false;
         }
         return _statesById.TryGetValue(assetId, out state);
+    }
+    public int CopyHistory(string assetId, TelemetryHistorySample[] destination)
+    {
+        if (string.IsNullOrEmpty(assetId) || destination == null)
+        {
+            return 0;
+        }
+
+        if (_telemetryBufferByAssetId.TryGetValue(assetId, out TelemetryRingBuffer buffer))
+        {
+            return buffer.CopyChronological(destination);
+        }
+
+        return 0;
     }
 }

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8909339691904461450
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67993968428fcb947b5be37558d04b30, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: 
+  Colors:
+  - {r: 0.13, g: 0.42, b: 0.82, a: 1}
+  - {r: 0.79, g: 0.3, b: 0.12, a: 1}
+  - {r: 0.08, g: 0.53, b: 0.35, a: 1}
+  - {r: 0.56, g: 0.28, b: 0.76, a: 1}
+  Positive: {r: 0.12, g: 0.68, b: 0.48, a: 1}
+  Negative: {r: 0.85, g: 0.22, b: 0.28, a: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f644c25a91659545aabb4e934b2d76f, type: 3}
+  m_Name: MinimalLight
+  m_EditorClassIdentifier: 
+  Id: minimal-light
+  DisplayName: Minimal Light
+  DisplayTitle: Minimal Light
+  Order: 100
+  DashboardBackground: {fileID: 0}
+  DashboardBackgroundColor: {r: 0.92941177, g: 0.9372549, b: 0.95686275, a: 1}
+  HeadingFont: {fileID: 12800000, guid: 9c175d1b44aeb554f89d51e3d05c6239, type: 3}
+  BodyFont: {fileID: 12800000, guid: ae8c5e30319c8254d8c1a0aa2f3e2688, type: 3}
+  MutedColor: {r: 0.32985294, g: 0.36931372, b: 0.43421566, a: 1}
+  PaletteNames:
+  - Blue
+  - Orange
+  - Green
+  - Purple
+  Palette: {fileID: -8909339691904461450}
+  Background:
+    Color: {r: 0.97, g: 0.98, b: 1, a: 1}
+    Sprite: {fileID: 0}
+    Texture: {fileID: 0}
+    Tint: {r: 1, g: 1, b: 1, a: 1}
+    Sizing: 0
+    Sliced: 0
+    Slice: {x: 0, y: 0, z: 0, w: 0}
+    Padding: {x: 36, y: 42, z: 36, w: 38}
+  TextColor: {r: 0.13, g: 0.18, b: 0.26, a: 1}
+  GridColor: {r: 0.13, g: 0.18, b: 0.26, a: 0.2}
+  PlotColor: {r: 0, g: 0, b: 0, a: 0}
+  LineWidth: 2
+  MarkerRadius: 4
+  ShowMarkers: 1
+  Font: {fileID: 11400000, guid: fb9d704fd44810340a8ecae6777cca92, type: 2}
+  FontSize: 16
+  TitleFontSize: 36
+  TitleFontStyle: 0
+  SubtitleFontSize: 11
+  SubtitleFont: {fileID: 11400000, guid: b396a2d80f215cf4a970de90d71d11fa, type: 2}
+  OverridePieLabelColor: 1
+  PieLabelColor: {r: 1, g: 1, b: 1, a: 1}
+  NativeStyleSheet: {fileID: 7433441132597879392, guid: 1f55d9d41b63d3e4ebe8b702965c11ef, type: 3}
+  HeaderPadding: {x: 0, y: 0, z: 0, w: 0}
