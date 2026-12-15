@@ -7,7 +7,6 @@ public class TelemetryChart : MonoBehaviour
     [SerializeField] private P3DChartUGUI chart;
     [SerializeField] private BuildingAssetTelemetry telemetryStore;
     [SerializeField] private int maxPoints = 120;
-
     private readonly TelemetryHistorySample[] _historyScratch = new TelemetryHistorySample[256];
     private string _boundAssetId;
 
@@ -92,7 +91,7 @@ public class TelemetryChart : MonoBehaviour
         if (string.IsNullOrEmpty(_boundAssetId) || assetId != _boundAssetId) return;
         if (!telemetryStore.TryGetState(assetId, out AssetTelemetryState state)) return;
 
-        // If no series exists yet for this asset, create this single series first
+        // if no series exists yet for this asset, create this single series first
         if (chart.Data.Series.Count == 0)
         {
             BindAsset(assetId);
@@ -155,7 +154,7 @@ public class TelemetryChart : MonoBehaviour
         }
         catch (System.ArgumentException)
         {
-            // Series wasn't registered on the chart yet—seed it now, then append if needed
+            // series wasn't registered on the chart yet—seed it now, then append if needed
             EnsureBoundSeries(_boundAssetId, state);
         }
 

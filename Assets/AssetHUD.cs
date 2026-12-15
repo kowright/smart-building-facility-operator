@@ -23,10 +23,8 @@ public class AssetHUD : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log("Enable AssetHUD");
         if (selectionController != null)
         {
-            Debug.Log("AssetHID subscrubed");
             selectionController.OnSelectionChanged += HandleSelectionChanged;
         }
         if (telemetryStore != null)
@@ -58,7 +56,6 @@ public class AssetHUD : MonoBehaviour
     {
         if (telemetryChart != null)
         {
-            Debug.Log("BindAsset");
             telemetryChart.BindAsset(id);
         }
         RefreshHUD();
@@ -78,12 +75,10 @@ public class AssetHUD : MonoBehaviour
 
     private void RefreshHUD()
     {
-
         string selectedId = selectionController != null ? selectionController.SelectedAssetId : null;
         
         if (string.IsNullOrEmpty(selectedId) || telemetryStore == null || !telemetryStore.TryGetState(selectedId, out AssetTelemetryState state))
         {
-     
             if (inspectorContentRoot != null) inspectorContentRoot.SetActive(false);
             if (titleText != null) titleText.text = "Select a room or equipment asset";
             if (valueText != null) valueText.text = "";
@@ -93,7 +88,6 @@ public class AssetHUD : MonoBehaviour
             return;
         }
  
-
         if (inspectorContentRoot != null) inspectorContentRoot.SetActive(true);
 
         float ageSeconds = state.LastSeenUnscaledTime < 0f
@@ -133,7 +127,6 @@ public class AssetHUD : MonoBehaviour
         {
             shouldOverrideColor = true;
             overrideColor = assetInfo.staleColor;
-            //badgeText = "STALE";
             showBadge = true;
             leftImage.sprite = rightImage.sprite = assetInfo.staleSprite;
 
@@ -142,7 +135,6 @@ public class AssetHUD : MonoBehaviour
         {
             shouldOverrideColor = true;
             overrideColor = assetInfo.criticalColor;
-            //badgeText = "CRIT";
             showBadge = true;
             leftImage.sprite = rightImage.sprite = assetInfo.criticalSprite;
 
@@ -156,27 +148,16 @@ public class AssetHUD : MonoBehaviour
             leftImage.sprite = rightImage.sprite = assetInfo.warningSpite;
         }
 
-        //foreach (Renderer renderer in targetRenderers)
-        //{
-            if (shouldOverrideColor)
-            {
+        if (shouldOverrideColor)
+        {         
+            leftImage.color = rightImage.color = overrideColor;
+        }
 
-             
-          
-                leftImage.color = rightImage.color = overrideColor;
-            }
-
-        //}
 
         if (leftImage != null)
         {
             leftImage.gameObject.SetActive(showBadge);
             rightImage.gameObject.SetActive(showBadge);
         }
-
-        //if (statusBadgeLabel != null)
-        //{
-        //    statusBadgeLabel.text = badgeText;
-        //}
     }
 }

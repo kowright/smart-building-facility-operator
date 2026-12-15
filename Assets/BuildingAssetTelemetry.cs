@@ -1,8 +1,6 @@
 using Assets;
-using Phoenix3D.Charts;
 using System;
 using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class BuildingAssetTelemetry : MonoBehaviour
@@ -23,8 +21,6 @@ public class BuildingAssetTelemetry : MonoBehaviour
         {
             eventHub.OnTelemetryReceived += HandleTelemetryReceived;
         }
-
-     
     }
 
     private void OnDisable()

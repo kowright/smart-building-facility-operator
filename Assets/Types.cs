@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 
 namespace Assets
 {
-
     #region Telemetry
     [Serializable]
     public struct TelemetryReadingPayload

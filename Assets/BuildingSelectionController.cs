@@ -9,7 +9,6 @@ using UnityEngine.InputSystem;
 public class BuildingSelectionController : MonoBehaviour
 {
     public Action<string> OnSelectionChanged;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public List<SelectableBuildingAsset> buildingAssets;
     [HideInInspector] public string SelectedAssetId;
 
@@ -36,7 +35,6 @@ public class BuildingSelectionController : MonoBehaviour
     private Vector3 _initialPosition;
     private Quaternion _initialRotation;
     [SerializeField] private float rotateSpeed = 8.0f;
-
     [SerializeField] private Transform overviewAnchor;
 
     private void Awake()
@@ -55,11 +53,6 @@ public class BuildingSelectionController : MonoBehaviour
         RefreshSelectionVisuals();
     }
 
-    void Start()
-    {
-        
-    }
-
     private bool IsPointerOverUI()
     {
         return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
@@ -70,7 +63,6 @@ public class BuildingSelectionController : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (clearSelectionOnEscape && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
-            Debug.Log("Update ClearSelection and ReturnToOverview");
             ClearSelection();
           
             ReturnToOverview();
@@ -79,65 +71,46 @@ public class BuildingSelectionController : MonoBehaviour
         }
 
         Mouse mouse = Mouse.current;
-        if (mouse == null)
-        {
-
-            return;
-        }
-
+        if (mouse == null) return;
+    
         Vector2 currentPointerPos = mouse.position.ReadValue();
 
         if (mouse.leftButton.wasPressedThisFrame)
         {
-
             _pointerDownPos = currentPointerPos;
             _pointerStartedOverUI = IsPointerOverUI();
             _trackingClick = !_pointerStartedOverUI;
         }
         else if (mouse.leftButton.wasReleasedThisFrame)
         {
-    
             bool wasTracking = _trackingClick;
             _trackingClick = false;
 
-            if (!wasTracking || _pointerStartedOverUI || IsPointerOverUI())
-            {
-                return;
-            }
+            if (!wasTracking || _pointerStartedOverUI || IsPointerOverUI()) return;
 
             float dragDistance = Vector2.Distance(_pointerDownPos, currentPointerPos);
-            if (dragDistance > maxClickDragPixels)
-            {
-                return;
-            }
+            if (dragDistance > maxClickDragPixels) return;
+
 
             PerformSelectionRaycast(currentPointerPos);
         }
     }
     private void PerformSelectionRaycast(Vector2 screenPosition)
     {
-       
-        if (targetCamera == null)
-        {
-        
-            return;
-        }
+        if (targetCamera == null) return;
 
         Ray ray = targetCamera.ScreenPointToRay(screenPosition);
         if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, selectableLayerMask))
         {
-            
             SelectableBuildingAsset asset = hit.collider.GetComponentInParent<SelectableBuildingAsset>();
             if (asset != null)
             {
-               
                 SelectAsset(asset);
                 return;
             }
           
         }
     
-        // Clicked empty space or a non-selectable mesh
         ClearSelection();
     }
 
@@ -152,7 +125,6 @@ public class BuildingSelectionController : MonoBehaviour
         SelectedAssetId = asset.AssetId;
         RefreshSelectionVisuals();
         FocusOnAsset(asset);
-        Debug.Log("OnSelectionChanged");
         OnSelectionChanged?.Invoke(SelectedAssetId);
     }
 
@@ -184,7 +156,6 @@ public class BuildingSelectionController : MonoBehaviour
         float distance = Mathf.Clamp(asset.GetRecommendedFocusDistance(), minDistance, maxDistance);
 
         // Keep the camera's current viewing direction and pull back from the target center
-        // CHECK AGAIN ----------------------------------------------
         Vector3 viewDirection = targetCamera.transform.forward.normalized;
         if (viewDirection.sqrMagnitude < 0.001f)
         {
@@ -203,7 +174,6 @@ public class BuildingSelectionController : MonoBehaviour
 
         if (overviewAnchor != null)
         {
-            Debug.Log("ReturnToOverview set desiredPosition");
             _desiredPosition = overviewAnchor.position;
             _desiredRotation = overviewAnchor.rotation;
         }

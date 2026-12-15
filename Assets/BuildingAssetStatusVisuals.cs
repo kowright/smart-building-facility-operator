@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Assets
+﻿namespace Assets
 {
     using System.Collections.Generic;
     using UnityEngine;
@@ -16,7 +12,6 @@ namespace Assets
         {
             if (assets.Count == 0)
             {
-                //assets.AddRange(FindObjectsByType<SelectableBuildingAsset>(FindObjectsSortMode.None));
                 assets.AddRange(FindObjectsByType<SelectableBuildingAsset>(FindObjectsInactive.Exclude));
             }
         }

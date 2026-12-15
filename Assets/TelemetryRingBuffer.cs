@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets
 {
@@ -29,9 +26,7 @@ namespace Assets
             }
         }
 
-        /// <summary>
-        /// Copies samples in chronological order (oldest at index 0 to newest at Count - 1).
-        /// </summary>
+        // Copies samples in chronological order (oldest at index 0 to newest at Count - 1).
         public int CopyChronological(TelemetryHistorySample[] destination)
         {
             int toCopy = Mathf.Min(_count, destination.Length);

@@ -1,52 +1,29 @@
 ﻿namespace Assets
 {
     using M2MqttUnity;
-    using System;
     using System.Text;
     using TMPro;
-    using Unity.VisualScripting;
     using UnityEngine;
     using UnityEngine.UI;
-    using UnityEngine.UIElements;
-    using uPLibrary.Networking.M2Mqtt;
     using uPLibrary.Networking.M2Mqtt.Messages;
-
 
     public class MQTTClientSubscriber : M2MqttUnityClient
     {
-
         [SerializeField] private EventHub eventHub;
-
         [SerializeField] private BuildingAssetTelemetry assetTelemetry;
         [SerializeField] private TextMeshProUGUI connectionText;
 
-    
-        private bool IsBrokerConnected => client != null && client.IsConnected;
-
         [Header("MQTT Topics")]
         public static string telemetryTopic = "building/telemetry";
-
-
 
 
         private float reconnectCooldownSeconds = 3.0f;
         private float _nextReconnectTime;
         private bool _pendingReconnect;
 
-        [SerializeField] private UnityEngine.UI.Slider testPipingSlider;
-        [SerializeField] private UnityEngine.UI.Slider testConveyorSlider;
-        [SerializeField] private UnityEngine.UI.Slider testRoomSlider;
-
-
-        private void OnEnable()
-        {
-            //if (eventHub != null)
-            //{
-            //    eventHub.Setup(PublishServoCommand);
-            //}
-
-
-        }
+        [SerializeField] private Slider testPipingSlider;
+        [SerializeField] private Slider testConveyorSlider;
+        [SerializeField] private Slider testRoomSlider;
 
         protected override void OnDisconnected()
         {
@@ -81,7 +58,6 @@
             ScheduleReconnect();
         }
 
-        // for reconnect button
         public void ReconnectClient()
         {
             base.Disconnect();
@@ -136,7 +112,6 @@
             base.DecodeMessage(receivedTopic, message);
 
             string payload = Encoding.UTF8.GetString(message);
-            //Debug.Log($"[MQTT RX] {receivedTopic}: {payload}");
 
             if (eventHub == null || string.IsNullOrWhiteSpace(payload)) return;
             TelemetryReadingPayload reading = JsonUtility.FromJson<TelemetryReadingPayload>(payload);
@@ -144,7 +119,7 @@
             eventHub.EnqueueTelemetryReading(reading);
         }
 
-        // DEBUG CODE BELOW
+        #region DEBUG CODE
         public void TestPipingTelemetry()
         {
             if (assetTelemetry != null)
@@ -173,25 +148,6 @@
             }
         }
 
-        //public void PublishServoCommand(float targetAngle)
-        //{
-        //    int clampedAngle = Mathf.Clamp(Mathf.RoundToInt(targetAngle), 0, 180);
-
-        //    if (client == null || !client.IsConnected)
-        //    {
-        //        Debug.LogWarning($"Cannot publish servo command. clientNull={client == null}, isConnected={client?.IsConnected}");
-        //        return;
-        //    }
-
-        //    string topic = !string.IsNullOrWhiteSpace(servoCommandTopic)
-        //        ? servoCommandTopic
-        //        : "bridge/node01/command/servo";
-
-        //    string payload = $"{{\"target_angle\":{clampedAngle}}}";
-        //    byte[] body = Encoding.UTF8.GetBytes(payload);
-
-        //    client.Publish(topic, body, MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE, false);
-        //    Debug.Log($"[MQTT TX] {topic} -> {payload}");
-        //}
+        #endregion
     }
 }
