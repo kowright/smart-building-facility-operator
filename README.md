@@ -1,3 +1,5 @@
+<img width="1908" height="873" alt="operator1" src="https://github.com/user-attachments/assets/ea2333fd-e791-48d9-b10f-f8f085920986" />
+
 ## DESCRIPTION
 
 Smart building prototype with a python file simulating different data streams of different types of telemetry you may find in a factory setting. 
