@@ -54,3 +54,18 @@ allow_anonymous true
 
 ```
 4. Open Unity project or run build in `./Builds/SmartBuildingFacilityOperator.exe`
+
+Other gifs:
+
+Piping asset:
+
+<img width="1266" height="606" alt="operator2piping" src="https://github.com/user-attachments/assets/5efcb22e-e0fd-4d9f-b95c-dad488c6b0b9" />
+
+Conveyor asset: 
+
+<img width="1266" height="606" alt="operator2conveyor" src="https://github.com/user-attachments/assets/f6ee4011-cd45-40ef-b0ba-5f11a11e1801" />
+
+Room asset: 
+
+<img width="1266" height="606" alt="operator2room" src="https://github.com/user-attachments/assets/2aa3e49a-d415-4338-9e58-e21eef29c692" />
+
